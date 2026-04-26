@@ -40,11 +40,19 @@ class PaymentModel {
     }
 
     /**
-     * Kemaskini status bayaran
+     * Kemaskini status bayaran berdasarkan ID bayaran
      */
     public function updatePaymentStatus(int $paymentId, string $status): bool {
         $stmt = $this->db->prepare("UPDATE payments SET status = ? WHERE id = ?");
         return $stmt->execute([$status, $paymentId]);
+    }
+
+    /**
+     * Kemaskini status bayaran berdasarkan ID pesanan
+     */
+    public function updatePaymentStatusByOrderId(int $orderId, string $status): bool {
+        $stmt = $this->db->prepare("UPDATE payments SET status = ? WHERE order_id = ?");
+        return $stmt->execute([$status, $orderId]);
     }
 
     /**

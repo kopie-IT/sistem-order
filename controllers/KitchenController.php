@@ -58,13 +58,19 @@ class KitchenController {
         $orderId = Security::sanitizeInt($_POST['order_id'] ?? 0);
         $status = Security::sanitize($_POST['status'] ?? '');
 
-        $validStatuses = ['confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
+        $validStatuses = ['pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
         if (!in_array($status, $validStatuses)) {
             echo json_encode(['success' => false, 'message' => 'Status tidak sah.']);
             return;
         }
 
         if ($this->orderModel->updateStatus($orderId, $status)) {
+            if ($status === 'pending') {
+                // Cashier sahkan bayaran -> update payment to berjaya
+                $paymentModel = new PaymentModel();
+                $paymentModel->updatePaymentStatusByOrderId($orderId, 'berjaya');
+            }
+
             Logger::admin("Kemaskini status pesanan", [
                 'order_id' => $orderId,
                 'status' => $status,

@@ -19,11 +19,16 @@ require_once BASE_PATH . 'views/includes/header.php';
     <!-- Stats -->
     <div class="stats-grid" id="kitchenStats">
         <?php
-        $counts = ['pending' => 0, 'confirmed' => 0, 'preparing' => 0, 'ready' => 0];
+        $counts = ['make_payment' => 0, 'pending' => 0, 'confirmed' => 0, 'preparing' => 0, 'ready' => 0];
         foreach ($ordersWithItems as $o) {
             if (isset($counts[$o['status']])) $counts[$o['status']]++;
         }
         ?>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:var(--danger-bg);color:var(--danger);">💳</div>
+            <div class="stat-value"><?= $counts['make_payment'] ?></div>
+            <div class="stat-label">Belum Bayar</div>
+        </div>
         <div class="stat-card">
             <div class="stat-icon" style="background:var(--warning-bg);color:var(--warning);">⏳</div>
             <div class="stat-value"><?= $counts['pending'] ?></div>
@@ -89,7 +94,7 @@ require_once BASE_PATH . 'views/includes/header.php';
                         </div>
                         <div class="d-flex align-center gap-1">
                             <span class="badge badge-<?= $order['status'] ?>">
-                                <?= ucfirst($order['status'] === 'preparing' ? 'Sedang Disediakan' : ($order['status'] === 'confirmed' ? 'Disahkan' : ($order['status'] === 'ready' ? 'Siap' : $order['status']))) ?>
+                                <?= ucfirst($order['status'] === 'make_payment' ? 'Sila Bayar' : ($order['status'] === 'preparing' ? 'Sedang Disediakan' : ($order['status'] === 'confirmed' ? 'Disahkan' : ($order['status'] === 'ready' ? 'Siap' : $order['status'])))) ?>
                             </span>
                             <span class="text-muted fs-sm"><?= date('H:i', strtotime($order['created_at'])) ?></span>
                         </div>
@@ -118,7 +123,10 @@ require_once BASE_PATH . 'views/includes/header.php';
                     <div class="d-flex justify-between align-center" style="flex-wrap:wrap;gap:8px;">
                         <span class="fw-bold text-primary">RM <?= number_format($order['jumlah_harga'], 2) ?></span>
                         <div class="order-actions">
-                            <?php if ($order['status'] === 'pending'): ?>
+                            <?php if ($order['status'] === 'make_payment'): ?>
+                                <button class="btn btn-warning btn-sm btn-update-status" data-id="<?= $order['id'] ?>" data-status="pending"><i class="bi bi-cash"></i> Sahkan Bayaran</button>
+                                <button class="btn btn-danger btn-sm btn-update-status" data-id="<?= $order['id'] ?>" data-status="cancelled"><i class="bi bi-x"></i> Batal</button>
+                            <?php elseif ($order['status'] === 'pending'): ?>
                                 <button class="btn btn-success btn-sm btn-update-status" data-id="<?= $order['id'] ?>" data-status="confirmed"><i class="bi bi-check"></i> Terima</button>
                                 <button class="btn btn-danger btn-sm btn-update-status" data-id="<?= $order['id'] ?>" data-status="cancelled"><i class="bi bi-x"></i> Tolak</button>
                             <?php elseif ($order['status'] === 'confirmed'): ?>

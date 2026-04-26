@@ -2,8 +2,9 @@
 $pageTitle = 'Status Pesanan - Sistem Order';
 require_once BASE_PATH . 'views/includes/header.php';
 
-$statusFlow = ['pending', 'confirmed', 'preparing', 'ready', 'completed'];
+$statusFlow = ['make_payment', 'pending', 'confirmed', 'preparing', 'ready', 'completed'];
 $statusLabels = [
+    'make_payment' => 'Buat Pembayaran',
     'pending' => 'Menunggu',
     'confirmed' => 'Disahkan',
     'preparing' => 'Sedang Disediakan',
@@ -11,6 +12,7 @@ $statusLabels = [
     'completed' => 'Selesai',
 ];
 $statusIcons = [
+    'make_payment' => '💳',
     'pending' => '⏳',
     'confirmed' => '✅',
     'preparing' => '👨‍🍳',
@@ -402,6 +404,7 @@ $currentStatusIndex = $order ? array_search($order['status'], $statusFlow) : -1;
             <p class="hero-status-desc" id="statusDesc">
                 <?php
                 $descriptions = [
+                    'make_payment' => 'Sila ke kaunter juruwang untuk membuat pembayaran.',
                     'pending' => 'Pesanan anda baru diterima dan sedang menunggu pengesahan admin.',
                     'confirmed' => 'Hebat! Pesanan disahkan dan akan disediakan sebentar lagi.',
                     'preparing' => 'Chef kami sedang sibuk menyediakan hidangan anda yang lazat.',
@@ -430,6 +433,7 @@ $currentStatusIndex = $order ? array_search($order['status'], $statusFlow) : -1;
                             <div class="v-step-desc">
                                 <?php
                                 $stepDesc = [
+                                    'make_payment' => 'Sila buat pembayaran',
                                     'pending' => 'Menghantar pesanan',
                                     'confirmed' => 'Menyemak stok & maklumat',
                                     'preparing' => 'Memasak dengan penuh kasih sayang',
@@ -496,10 +500,11 @@ $currentStatusIndex = $order ? array_search($order['status'], $statusFlow) : -1;
         // Auto-refresh status setiap 5 saat
         (function() {
             const noPesanan = '<?= htmlspecialchars($order['no_pesanan']) ?>';
-            const statusFlow = ['pending', 'confirmed', 'preparing', 'ready', 'completed'];
-            const statusLabels = {pending:'Menunggu',confirmed:'Disahkan',preparing:'Sedang Disediakan',ready:'Siap!',completed:'Selesai'};
-            const statusIcons = {pending:'⏳',confirmed:'✅',preparing:'👨‍🍳',ready:'🔔',completed:'🎉'};
+            const statusFlow = ['make_payment', 'pending', 'confirmed', 'preparing', 'ready', 'completed'];
+            const statusLabels = {make_payment:'Buat Pembayaran',pending:'Menunggu',confirmed:'Disahkan',preparing:'Sedang Disediakan',ready:'Siap!',completed:'Selesai'};
+            const statusIcons = {make_payment:'💳',pending:'⏳',confirmed:'✅',preparing:'👨‍🍳',ready:'🔔',completed:'🎉'};
             const statusDescs = {
+                make_payment: 'Sila ke kaunter juruwang untuk membuat pembayaran.',
                 pending: 'Pesanan anda baru diterima dan sedang menunggu pengesahan admin.',
                 confirmed: 'Hebat! Pesanan disahkan dan akan disediakan sebentar lagi.',
                 preparing: 'Chef kami sedang sibuk menyediakan hidangan anda yang lazat.',

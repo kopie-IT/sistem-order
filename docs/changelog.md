@@ -1,5 +1,10 @@
 # Changelog - Sistem Order
 
+## 2026-04-26
+
+### Dokumentasi
+- **Penambahan Kredensial Pengujian:** Menambah seksyen "Maklumat Log Masuk (Credentials)" ke dalam `README.md` berdasarkan dokumen `docs/credentials.md` untuk memudahkan rujukan semasa fasa pengujian.
+
 ## 2026-03-22
 
 ### Penambahbaikan Modul Admin, Cashier & Resit

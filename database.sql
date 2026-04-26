@@ -73,7 +73,7 @@ CREATE TABLE orders (
     nama_pelanggan VARCHAR(100) NOT NULL,
     no_meja VARCHAR(20) DEFAULT NULL,
     jumlah_harga DECIMAL(10,2) NOT NULL DEFAULT 0.00,
-    status ENUM('pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
+    status ENUM('make_payment', 'pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled') NOT NULL DEFAULT 'pending',
     nota TEXT DEFAULT NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -236,7 +236,8 @@ INSERT INTO system_settings (setting_key, setting_value, setting_group, setting_
 -- Bayaran
 ('payment_cash_enabled', '1', 'payment', 'boolean', 'Bayaran Tunai', 'Benarkan bayaran tunai', NULL, 1),
 ('payment_qr_enabled', '1', 'payment', 'boolean', 'Bayaran QR', 'Benarkan bayaran QR', NULL, 2),
-('payment_qr_image', '', 'payment', 'image', 'Gambar QR Code', 'Muat naik fail gambar (PNG/JPG/WEBP). Saiz bawah 2MB.', NULL, 3),
+('payment_flow', 'pay_first', 'payment', 'select', 'Aliran Pembayaran', 'Bila pelanggan perlu bayar?', 'pay_first:Bayar Dahulu (Sebelum ke Dapur),pay_later:Bayar Kemudian (Terus ke Dapur)', 3),
+('payment_qr_image', '', 'payment', 'image', 'Gambar QR Code', 'Muat naik fail gambar (PNG/JPG/WEBP). Saiz bawah 2MB.', NULL, 4),
 -- Kedai
 ('store_name', 'Kedai Makan', 'store', 'text', 'Nama Kedai', 'Nama kedai yang dipaparkan', NULL, 1),
 ('store_address', '', 'store', 'textarea', 'Alamat Kedai', 'Alamat penuh kedai', NULL, 2),

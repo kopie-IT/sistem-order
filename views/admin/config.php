@@ -63,9 +63,13 @@ $activeGroup = Security::sanitize($_GET['group'] ?? '');
 
                     <?php elseif ($setting['setting_type'] === 'select'): ?>
                         <select name="settings[<?= $setting['setting_key'] ?>]" id="s_<?= $setting['setting_key'] ?>" class="form-control">
-                            <?php foreach (explode(',', $setting['setting_options'] ?? '') as $opt): ?>
-                            <option value="<?= htmlspecialchars(trim($opt)) ?>" <?= $setting['setting_value'] === trim($opt) ? 'selected' : '' ?>>
-                                <?= htmlspecialchars(trim($opt)) ?>
+                            <?php foreach (explode(',', $setting['setting_options'] ?? '') as $opt): 
+                                $optParts = explode(':', trim($opt));
+                                $optVal = $optParts[0];
+                                $optLabel = $optParts[1] ?? $optVal;
+                            ?>
+                            <option value="<?= htmlspecialchars($optVal) ?>" <?= $setting['setting_value'] === $optVal ? 'selected' : '' ?>>
+                                <?= htmlspecialchars($optLabel) ?>
                             </option>
                             <?php endforeach; ?>
                         </select>

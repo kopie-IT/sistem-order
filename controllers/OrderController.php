@@ -170,6 +170,11 @@ class OrderController {
             ];
         }
 
+        $settingsModel = new SettingsModel();
+        $paymentFlow = $settingsModel->get('payment_flow', 'pay_first');
+        
+        $initialStatus = ($paymentFlow === 'pay_first') ? 'make_payment' : 'pending';
+
         $orderData = [
             'no_pesanan' => Security::generateOrderNumber(),
             'customer_id' => Security::currentUserId(),
@@ -177,6 +182,7 @@ class OrderController {
             'no_meja' => $noMeja,
             'jumlah_harga' => $jumlah,
             'nota' => $nota,
+            'status' => $initialStatus
         ];
 
         $orderId = $this->orderModel->createOrder($orderData, $items);
@@ -248,6 +254,7 @@ class OrderController {
         }
 
         $statusLabels = [
+            'make_payment' => 'Buat Pembayaran',
             'pending' => 'Menunggu',
             'confirmed' => 'Disahkan',
             'preparing' => 'Sedang Disediakan',

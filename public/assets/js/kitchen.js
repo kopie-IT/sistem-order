@@ -14,10 +14,10 @@ document.addEventListener('click', function(e) {
     const orderId = btn.dataset.id;
     const newStatus = btn.dataset.status;
     const statusLabels = {
-        confirmed: 'Terima', preparing: 'Sediakan', ready: 'Siap', completed: 'Selesai', cancelled: 'Tolak'
+        pending: 'Sahkan Bayaran', confirmed: 'Terima', preparing: 'Sediakan', ready: 'Siap', completed: 'Selesai', cancelled: 'Tolak'
     };
 
-    if (newStatus === 'cancelled' && !confirm('Tolak pesanan ini?')) return;
+    if (newStatus === 'cancelled' && !confirm('Tolak/Batal pesanan ini?')) return;
 
     showLoading('Mengemaskini status...');
     

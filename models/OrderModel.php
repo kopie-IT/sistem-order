@@ -21,8 +21,8 @@ class OrderModel {
             $this->db->beginTransaction();
 
             $stmt = $this->db->prepare("
-                INSERT INTO orders (no_pesanan, customer_id, staff_id, nama_pelanggan, no_meja, jumlah_harga, nota) 
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO orders (no_pesanan, customer_id, staff_id, nama_pelanggan, no_meja, jumlah_harga, nota, status) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ");
             $stmt->execute([
                 $orderData['no_pesanan'],
@@ -32,6 +32,7 @@ class OrderModel {
                 $orderData['no_meja'] ?? null,
                 $orderData['jumlah_harga'],
                 $orderData['nota'] ?? null,
+                $orderData['status'] ?? 'pending',
             ]);
 
             $orderId = (int) $this->db->lastInsertId();
