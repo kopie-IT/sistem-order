@@ -17,10 +17,10 @@ if (!defined('BASE_PATH')) {
 // Auto-detect Docker environment
 $isDocker = (getenv('APACHE_DOCUMENT_ROOT') !== false) || file_exists('/.dockerenv');
 
-define('DB_HOST', $isDocker ? 'db' : 'localhost');
+define('DB_HOST', 'localhost');
 define('DB_NAME', 'sistem_order');
-define('DB_USER', $isDocker ? 'sistem_user' : 'root');
-define('DB_PASS', $isDocker ? 'sistem_pass123' : '');
+define('DB_USER', 'your_username');
+define('DB_PASS', 'your_password');
 define('DB_CHARSET', 'utf8mb4');
 
 // =========================================================

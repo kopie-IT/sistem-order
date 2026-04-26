@@ -1,0 +1,22 @@
+# Database Configuration
+.config.php
+
+# Logs
+logs/*.log
+logs/admin/*.log
+
+# Session/Cache
+sessions/
+tmp/
+
+# Uploads (Keep the directory, ignore the files)
+public/assets/uploads/*
+!public/assets/uploads/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
