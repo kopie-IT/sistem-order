@@ -2,6 +2,10 @@
 
 Sistem Order adalah sebuah aplikasi web yang dibangunkan menggunakan PHP untuk menguruskan pesanan makanan secara sistematik. Ia direka khas untuk melancarkan proses dari pelanggan membuat pesanan sehinggalah makanan disediakan di dapur dan pembayaran diselesaikan.
 
+## Demo Live
+
+Anda boleh menguji sistem ini secara langsung di: **[https://sistem-order.frenflo.com/](https://sistem-order.frenflo.com/)**
+
 ## Ciri-ciri Utama
 
 * **Menu dan Pesanan:** Pelanggan boleh melihat senarai makanan dan minuman, menambah ke troli (cart), serta membuat pembayaran dan menjejaki status pesanan mereka.
@@ -49,7 +53,7 @@ Bagi menjalankan aplikasi ini di komputer anda, pastikan Docker dan Docker Compo
 
 ## Maklumat Log Masuk (Credentials) - Untuk Testing
 
-Berikut adalah senarai pengguna lalai yang boleh digunakan untuk menguji sistem:
+Maklumat lanjut mengenai akaun pengujian boleh disemak di dalam fail [docs/credentials.md](docs/credentials.md). Berikut adalah senarai pengguna lalai yang boleh digunakan:
 
 | Peranan / Akses | Nama Pengguna / E-mel     | Kata Laluan | Keterangan Peranan                                                                           |
 | :-------------- | :------------------------ | :---------- | :------------------------------------------------------------------------------------------- |

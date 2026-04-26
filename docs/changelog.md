@@ -4,6 +4,7 @@
 
 ### Dokumentasi
 - **Penambahan Kredensial Pengujian:** Menambah seksyen "Maklumat Log Masuk (Credentials)" ke dalam `README.md` berdasarkan dokumen `docs/credentials.md` untuk memudahkan rujukan semasa fasa pengujian.
+- **Pautan Demo Live:** Menambah pautan ke demo aplikasi yang aktif di `https://sistem-order.frenflo.com/` ke dalam fail `README.md`.
 
 ## 2026-03-22
 
