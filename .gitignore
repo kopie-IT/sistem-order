@@ -1,5 +1,6 @@
 # Database Configuration
 .config.php
+.env
 
 # Logs
 logs/*.log
