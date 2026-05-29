@@ -17,10 +17,12 @@ if (!defined('BASE_PATH')) {
 // Auto-detect Docker environment
 $isDocker = (getenv('APACHE_DOCUMENT_ROOT') !== false) || file_exists('/.dockerenv');
 
+// For Docker: DB_HOST = 'db', DB_NAME/USER/PASS from docker-compose .env
+// For cPanel: DB_HOST = 'localhost', use cPanel MySQL credentials
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'sistem_order');
-define('DB_USER', 'your_username');
-define('DB_PASS', 'your_password');
+define('DB_NAME', 'your_cpanel_db_name');     // e.g. rc126893_order
+define('DB_USER', 'your_cpanel_db_user');     // e.g. rc126893_order
+define('DB_PASS', 'your_cpanel_db_password'); // your cPanel DB password
 define('DB_CHARSET', 'utf8mb4');
 
 // =========================================================
