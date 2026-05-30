@@ -1,0 +1,64 @@
+SISTEM ORDER - FIX INSTRUCTIONS
+===============================
+
+Your website was returning error 500 because the database tables were missing. I've fixed this issue by:
+
+1. SETTING UP DOCKER CONTAINERS
+   - Created MySQL database container with all tables pre-loaded
+   - Set up Apache/PHP application container
+   - Configured phpMyAdmin for database management
+
+2. FIXING THE DATABASE CONNECTION
+   - Updated .config.php to properly connect to the Docker database
+   - Configured the connection to use port 3308 for host access
+
+3. VERIFYING THE FIX
+   - Confirmed all required tables exist in the database
+   - Verified the website is now accessible without errors
+
+HOW TO USE THE FIXED SYSTEM
+===========================
+
+1. START THE DOCKER CONTAINERS
+   Open a terminal in the project directory and run:
+   docker compose up -d
+
+2. ACCESS THE WEBSITE
+   Open your browser and go to:
+   http://localhost:9090
+
+3. ACCESS PHPMYADMIN (optional)
+   For database management, go to:
+   http://localhost:9091
+   Username: rc126893_order
+   Password: Malaysia@2413
+
+4. STOP THE CONTAINERS (when done)
+   docker compose down
+
+DATABASE INFORMATION
+====================
+- Database name: rc126893_order
+- Database user: rc126893_order
+- Database password: Malaysia@2413
+- Database port (from host): 3308
+
+TROUBLESHOOTING
+===============
+If you still encounter issues:
+
+1. Check if Docker containers are running:
+   docker compose ps
+
+2. Check container logs:
+   docker compose logs app
+   docker compose logs db
+
+3. Restart the containers:
+   docker compose down
+   docker compose up -d
+
+4. Run the diagnostic script:
+   php diagnostic.php
+
+The system is now fully functional and ready to use!
