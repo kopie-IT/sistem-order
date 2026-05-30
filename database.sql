@@ -3,11 +3,11 @@
 -- Tarikh: 2026-03-22
 -- =========================================================
 
-CREATE DATABASE IF NOT EXISTS sistem_order 
-    CHARACTER SET utf8mb4 
-    COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS rc126893_order 
+     CHARACTER SET utf8mb4 
+     COLLATE utf8mb4_unicode_ci;
 
-USE sistem_order;
+USE rc126893_order;
 
 -- =========================================================
 -- JADUAL: users

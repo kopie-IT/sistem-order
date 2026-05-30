@@ -144,12 +144,22 @@ class AuthController {
      */
     private function redirectByRole(): void {
         $role = Security::currentUserRole();
-        $url = match ($role) {
-            'admin'   => APP_URL . '/index.php?page=sales',
-            'staff'   => APP_URL . '/index.php?page=kitchen',
-            'buyer'   => APP_URL . '/index.php?page=grocery',
-            default   => APP_URL . '/index.php?page=menu',
-        };
+        switch ($role) {
+            case 'admin':
+            case 'superadmin':
+                $url = APP_URL . '/index.php?page=sales';
+                break;
+            case 'staff':
+            case 'cashier':
+                $url = APP_URL . '/index.php?page=kitchen';
+                break;
+            case 'buyer':
+                $url = APP_URL . '/index.php?page=grocery';
+                break;
+            default:
+                $url = APP_URL . '/index.php?page=menu';
+                break;
+        }
         header('Location: ' . $url);
         exit;
     }
